@@ -533,43 +533,63 @@ footer{padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bott
 .ask-launcher{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:inline-flex;align-items:center;gap:9px;background:var(--coral);color:#fff;border:none;box-shadow:0 10px 26px rgba(228,87,46,.35);border-radius:999px;padding:7px 16px 7px 7px;font-family:"Nunito",sans-serif;font-weight:800;font-size:.95rem;cursor:pointer;min-height:50px}
 .ask-launcher:hover{background:var(--coral-deep)}
 .ask-launcher img{width:38px;height:38px;display:block;background:#f6a08f;flex:none;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.ask-panel{position:fixed;right:16px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:71;width:min(374px,calc(100vw - 32px));max-height:min(660px,calc(100dvh - 170px));display:none;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(51,36,30,.28);overflow:hidden}
+/* The panel gets a real height of its own (a near-full-screen sheet
+   on phones) and the chat area is the flexible middle: the header,
+   tabs, questions and booking button keep their natural size, the
+   conversation takes whatever room is left and scrolls inside it,
+   so nothing is ever squeezed into a sliver or clipped off the
+   bottom. On short screens the lower section scrolls instead. */
+.ask-panel{position:fixed;right:16px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:71;width:min(400px,calc(100vw - 32px));height:min(700px,calc(100dvh - 104px));display:none;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(51,36,30,.28);overflow:hidden}
 .ask-panel.open{display:flex;animation:ask-pop .22s ease}
 @keyframes ask-pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-.ask-head{display:flex;align-items:center;gap:11px;background:var(--coral);color:#fff;padding:13px 14px}
+.ask-head{flex:none;display:flex;align-items:center;gap:11px;background:var(--coral);color:#fff;padding:13px 14px}
 .ask-head img{width:44px;height:44px;display:block;background:#f6a08f;flex:none;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.ask-head h3{font-size:1.12rem;color:#fff}
-.ask-head p{margin:1px 0 0;font-size:.82rem;opacity:.94;font-weight:700;line-height:1.3}
-.ask-close{margin-left:auto;flex:none;width:34px;height:34px;min-height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.22);color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.ask-head h3{font-size:1.15rem;color:#fff}
+.ask-head p{margin:1px 0 0;font-size:.86rem;opacity:.94;font-weight:700;line-height:1.35}
+.ask-close{margin-left:auto;flex:none;width:38px;height:38px;min-height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.22);color:#fff;font-size:1.25rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
 .ask-close:hover{background:rgba(255,255,255,.38)}
-.ask-body{padding:16px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
-.ask-msg{max-width:88%;padding:10px 13px;font-size:.94rem;line-height:1.5;border-radius:16px}
+.ask-body{flex:1 1 auto;min-height:118px;padding:16px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.ask-msg{max-width:92%;padding:12px 14px;font-size:1rem;line-height:1.55;border-radius:16px}
 .ask-msg p{margin:0}
 .ask-msg.jany{background:var(--bg-soft);border:1.5px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
 .ask-msg.jany .zh{color:var(--coral-deep);font-weight:700;display:block;margin-top:3px}
 .ask-msg.me{background:var(--teal);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
 .ask-typing{align-self:flex-start;background:var(--bg-soft);border:1.5px solid var(--line);border-radius:16px;border-bottom-left-radius:5px;padding:9px 14px;color:var(--ink-soft);font-weight:800;letter-spacing:3px;font-size:.9rem}
-.ask-qs{border-top:1.5px dashed var(--line);padding:12px 14px 14px;background:var(--card)}
-.ask-qs>p,.ask-tabpanel>p{margin:0 0 9px;font-size:.83rem;font-weight:800;color:var(--ink-soft)}
-.ask-chips{display:flex;flex-wrap:wrap;gap:8px;max-height:136px;overflow-y:auto}
-.ask-chip{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 13px;font-family:"Nunito",sans-serif;font-weight:700;font-size:.87rem;cursor:pointer;min-height:40px;text-align:left}
+.ask-qs{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1.5px dashed var(--line);padding:14px 16px 16px;background:var(--card)}
+.ask-qs>p,.ask-tabpanel>p{margin:0 0 10px;font-size:.92rem;font-weight:800;color:var(--ink-soft)}
+/* Questions are full-width rows, one per line, so each one is easy
+   to read and tap; the list scrolls inside its own box and the
+   next question peeks in at the bottom to show there is more. */
+.ask-chips{display:grid;gap:8px;max-height:min(196px,32dvh);overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.ask-chip{width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;font-family:"Nunito",sans-serif;font-weight:700;font-size:.98rem;line-height:1.4;cursor:pointer;min-height:48px;text-align:left}
 .ask-chip:hover{border-color:var(--teal);color:var(--teal-deep)}
 .ask-cta{margin-top:12px}
-.ask-cta .btn{width:100%;padding:11px 18px;min-height:46px;font-size:.95rem}
-.ask-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
-.ask-tab{border:2px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:999px;padding:7px 12px;font-family:"Nunito",sans-serif;font-weight:800;font-size:.83rem;cursor:pointer;min-height:38px}
+.ask-cta .btn{width:100%;padding:12px 18px;min-height:50px;font-size:1rem}
+/* All four tabs share one row, evenly, instead of wrapping into a
+   second row that steals height from the conversation. */
+.ask-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.ask-tab{border:2px solid var(--line);background:var(--bg);color:var(--ink-soft);border-radius:14px;padding:8px 4px;font-family:"Nunito",sans-serif;font-weight:800;font-size:.86rem;line-height:1.25;cursor:pointer;min-height:48px}
 .ask-tab:hover{border-color:var(--teal);color:var(--teal-deep)}
 .ask-tab[aria-selected="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
 .ask-tabpanel[hidden]{display:none}
-.contact-form{display:grid;gap:9px}
-.contact-form>p{margin:0;font-size:.88rem;line-height:1.5;color:var(--ink-soft)}
-.contact-form label{display:grid;gap:4px;font-size:.83rem;font-weight:800;color:var(--ink)}
-.contact-form input,.contact-form textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:"Nunito",sans-serif;font-size:.93rem;font-weight:600;padding:9px 11px;min-height:42px}
-.contact-form textarea{resize:vertical;line-height:1.45}
+/* The contact form is tall, so while it is open it gets the whole
+   panel below the header instead of sharing it with the chat. */
+.ask-panel.contact-open .ask-body{display:none}
+.contact-form{display:grid;gap:10px}
+.contact-form>p{margin:0;font-size:.95rem;line-height:1.55;color:var(--ink-soft)}
+.contact-form label{display:grid;gap:5px;font-size:.9rem;font-weight:800;color:var(--ink)}
+.contact-form input,.contact-form textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:"Nunito",sans-serif;font-size:1rem;font-weight:600;padding:11px 12px;min-height:48px}
+.contact-form textarea{resize:vertical;line-height:1.5}
 .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--teal)}
-.contact-form .btn{width:100%;padding:11px 18px;min-height:46px;font-size:.95rem}
-.contact-note{font-size:.85rem;font-weight:700;color:var(--teal-deep);min-height:1.2em}
-.contact-out{width:100%;border:2px dashed var(--teal);border-radius:12px;background:var(--teal-tint);color:var(--ink);font-family:"Nunito",sans-serif;font-size:.88rem;padding:9px 11px}
+.contact-form .btn{width:100%;padding:12px 18px;min-height:50px;font-size:1rem}
+.contact-note{font-size:.9rem;font-weight:700;color:var(--teal-deep);min-height:1.2em}
+.contact-out{width:100%;border:2px dashed var(--teal);border-radius:12px;background:var(--teal-tint);color:var(--ink);font-family:"Nunito",sans-serif;font-size:.95rem;padding:11px 12px}
+@media(max-width:640px){
+  /* On a phone the panel becomes a sheet that uses nearly the
+     whole screen, so the words have room to breathe. */
+  .ask-panel{left:10px;right:10px;width:auto;top:calc(10px + max(env(safe-area-inset-top,0px),0px));bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:auto;border-radius:24px}
+  .ask-msg{max-width:94%}
+}
 @media (prefers-reduced-motion: reduce){.ask-panel.open{animation:none}}
 @keyframes comp-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
 @keyframes comp-bob-walk{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}
@@ -1700,6 +1720,7 @@ footer{padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bott
     askTabs.forEach(function(tab){
       tab.addEventListener('click', function(){
         var name = tab.getAttribute('data-tab');
+        if (askPanel) askPanel.classList.toggle('contact-open', name === 'contact');
         askTabs.forEach(function(t){
           var on = t === tab;
           t.setAttribute('aria-selected', on ? 'true' : 'false');
